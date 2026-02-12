@@ -1,0 +1,11 @@
+# env
+infra/.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# node
+node_modules/
+dist/

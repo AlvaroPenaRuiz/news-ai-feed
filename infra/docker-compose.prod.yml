@@ -1,0 +1,18 @@
+services:
+  api:
+    ports: []
+    networks: [internal, public]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.news_api.rule=Host(`${DOMAIN}`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.news_api.entrypoints=websecure"
+      - "traefik.http.routers.news_api.tls=true"
+      - "traefik.http.middlewares.news_api_strip.stripprefix.prefixes=/api"
+      - "traefik.http.routers.news_api.middlewares=news_api_strip"
+      - "traefik.http.services.news_api.loadbalancer.server.port=8000"
+
+
+
+networks:
+  public:
+    external: true
